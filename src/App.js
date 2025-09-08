@@ -1,13 +1,15 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import Sidebar from "./Sidebar";
 
 export default function App() {
+  const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
+
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Navbar */}
-      <header className="flex items-center p-4 bg-gray-200">
-        <button className="mr-2 w-8 h-8 bg-gray-400 rounded"></button>
-        <h1 className="text-2xl font-extrabold tracking-widest">GUASKREAL!</h1>
-      </header>
+      {/* เรียก Navbar ตรงๆ */}
+      <Sidebar />
 
       {/* Main content */}
       <main className="flex flex-col items-center justify-center flex-1 p-6">
@@ -42,15 +44,18 @@ export default function App() {
           Continue with Google
         </button>
 
-        <p className="mb-6">
-          Don't have an account?{" "}
-          <Link to="/register" className="underline font-medium hover:text-blue-600">
-            Sign up
-          </Link>
-        </p>
-
-        <button className="w-32 py-3 bg-gray-200 rounded-md hover:bg-gray-300 transition">
-          Enter
+        {/* Buttons */}
+        <button
+          onClick={() => navigate("/myclass")}
+          className="w-72 py-3 mt-9 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition"
+        >
+          Sign in
+        </button>
+        <button
+          onClick={() => navigate("/register")}
+          className="w-72 py-3 mt-4 bg-white border border-gray-400 text-gray-700 rounded-md hover:bg-gray-100 transition"
+        >
+          No account? Register!
         </button>
       </main>
     </div>
